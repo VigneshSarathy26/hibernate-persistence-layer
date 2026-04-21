@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce-api-e2e",
+  "version": "1.0.0",
+  "description": "E2E tests for the Ecommerce Persistence Layer",
+  "scripts": {
+    "e2e": "cypress run",
+    "cypress:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0"
+  }
+}

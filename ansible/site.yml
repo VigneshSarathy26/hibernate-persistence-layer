@@ -1,0 +1,8 @@
+---
+- name: Deploy Ecommerce Persistence Layer
+  hosts: all
+  become: yes
+  roles:
+    - common
+    - db
+    - app

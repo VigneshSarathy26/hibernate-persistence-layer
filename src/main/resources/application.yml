@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: hibernate-persistence-layer
+  profiles:
+    active: dev,mysql # Default to mysql for dev
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 25
+        order_updates: true
+        cache:
+          use_second_level_cache: true
+          use_query_cache: true
+          region.factory_class: org.hibernate.cache.jcache.internal.JCacheRegionFactory
+        javax.cache:
+          provider: org.ehcache.jsr107.EhcacheCachingProvider
+          missing_cache_strategy: create
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  data:
+    mongodb:
+      database: ecommerce_db
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
